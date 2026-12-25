@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Savannah Valley University Campus Portal — register courses, download class and KES fee datasheets, track your 4.0 GPA transcript, manage fees, explore events, societies, room bookings, and campus helpdesk.">
+    <meta name="keywords" content="EduSphere, campus platform, university, events, clubs, room bookings, academics, helpdesk">
+    <meta name="author" content="EduSphere">
+
+    <title>Savannah Valley University | Campus Portal</title>
+
+    <!-- Web Favicon & Brand Theme -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2">
+    <link rel="shortcut icon" href="assets/images/favicon.svg?v=2">
+    <meta name="theme-color" content="#0F1B3D">
+
+    <!-- Prevent theme flash on reload -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('edusphere_theme');
+                if (saved === 'dark' || saved === 'light') {
+                    document.documentElement.dataset.theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.dataset.theme = 'dark';
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Savannah Valley University — web fonts (Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css?v=6">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css?v=10">
+    <link rel="stylesheet" href="css/components.css?v=8">
+    <link rel="stylesheet" href="css/home.css?v=15">
+    <link rel="stylesheet" href="css/academics.css?v=4">
+    <link rel="stylesheet" href="css/portal-modules.css?v=6">
+    <link rel="stylesheet" href="css/workspace.css?v=5">
+    <link rel="stylesheet" href="css/auth.css?v=10">
+    <link rel="stylesheet" href="css/events.css?v=2">
+    <link rel="stylesheet" href="css/clubs.css?v=2">
+    <link rel="stylesheet" href="css/bookings.css?v=2">
+    <link rel="stylesheet" href="css/help.css?v=3">
+
+    <!-- Firebase SDKs (used automatically once js/config/firebase-config.js is configured) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Skip to main content -->
+    <a href="#app" class="skip-link">Skip to main content</a>
+
+    <!-- Main Application Container -->
+    <div id="app" role="main">
+        <div class="svu-splash" id="svuSplash" role="status" aria-live="polite">
+            <img src="assets/images/svu-seal.svg" alt="Savannah Valley University Seal" class="svu-splash-seal">
+            <div class="svu-splash-text">
+                <h1 class="svu-splash-title" id="splashCampusName">Savannah Valley University</h1>
+                <p class="svu-splash-subtitle">Campus Portal</p>
+            </div>
+            <div class="svu-splash-progress" role="progressbar" aria-label="Loading Savannah Valley University" aria-valuemin="0" aria-valuemax="100">
+                <div class="svu-splash-progress-fill"></div>
+            </div>
+            <span class="svu-splash-footer">Powered by <strong>EduSphere</strong></span>
+        </div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/app.js?v=20"></script>
+</body>
+</html>

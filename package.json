@@ -1,0 +1,36 @@
+{
+  "name": "edusphere",
+  "version": "2.0.0",
+  "description": "Savannah Valley University — Full-Stack Smart Campus Platform powered by EduSphere (Node.js, Express, Firebase, Vanilla JS).",
+  "main": "server/index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "create-admin": "node server/scripts/create-admin.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "edusphere",
+    "campus",
+    "university",
+    "express",
+    "firebase",
+    "transcripts",
+    "finance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "nodemailer": "^11.1.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0"
+  }
+}

@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Roles are custom claims set only by the server (Admin SDK).
+    function userRole() {
+      return request.auth.token.get('role', 'student');
+    }
+
+    function isStaff() {
+      return isSignedIn() && userRole() in ['admin', 'registrar', 'finance', 'ict', 'faculty', 'staff'];
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Users can create their own profile as a student and edit it, but never change their role.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.role == 'student';
+      allow update: if isOwner(userId) && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /clubs/{clubId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /club_join_requests/{requestId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.auth.uid == request.resource.data.userId;
+      allow update, delete: if isSignedIn();
+    }
+
+    match /rooms/{roomId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.auth.uid == request.resource.data.userId;
+      allow update, delete: if isSignedIn() && request.auth.uid == resource.data.userId;
+    }
+
+    // Academic, financial and helpdesk data is written only by the Express server.
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /fee_structures/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /schools/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /majors/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /lecture_rooms/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /lecturers/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /academic_calendar/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /orientation_programs/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /grade_submissions/{docId} {
+      allow read: if userRole() in ['admin', 'registrar'] || (userRole() == 'faculty' && (resource.data.lecturerUid == request.auth.uid || resource.data.lecturerEmail == request.auth.token.email));
+      allow write: if false;
+    }
+
+    match /student_records/{userId} {
+      allow read: if isOwner(userId) || userRole() in ['admin', 'registrar', 'finance', 'ict'];
+      allow write: if false;
+    }
+
+    match /helpdesk_tickets/{ticketId} {
+      allow read: if isStaff() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Cross-department email & document requests (server-write only).
+    match /service_requests/{docId} {
+      allow read: if isStaff() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Faculty-to-student class announcements & direct messages (server-write only).
+    match /class_messages/{docId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Registration requests & issued credentials are strictly server-only (Admin SDK).
+    match /registrations/{regId} {
+      allow read, write: if false;
+    }
+  }
+}
