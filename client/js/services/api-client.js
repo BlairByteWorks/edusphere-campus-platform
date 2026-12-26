@@ -5,9 +5,9 @@
 
 import authService from './auth-service.js';
 
-const API_BASE = window.location.port === '8000' || window.location.port === '3000'
-    ? ''
-    : 'http://localhost:8000';
+const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const isSeparateLocalFrontend = isLocalHost && window.location.port && !['8000', '3000'].includes(window.location.port);
+const API_BASE = isSeparateLocalFrontend ? 'http://localhost:8000' : '';
 
 async function getAuthHeaders(extra = {}) {
     const headers = { ...extra };
